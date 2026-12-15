@@ -30,6 +30,11 @@ namespace TFModFortRiseAccelerate
 
     public static void InitButtons_patch(MapScene __instance, MapButton startSelection)
     {
+      // Hors Versus, ou dans une categorie de tours trop courte (ex. RANDOMARENA),
+      // on garde la selection choisie par le jeu (startSelection)
+      if (__instance.Mode != MainMenu.RollcallModes.Versus || __instance.Buttons.Count <= 3) {
+        return;
+      }
       __instance.Selection = __instance.Buttons[3];
     }
 
